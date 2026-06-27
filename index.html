@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSK — Detectie Service Kempen | Lekdetectie &amp; vochtproblemen</title>
+<meta name="description" content="DSK: jouw eerste verdediging tegen lekken en vocht. Snelle, precieze lekdetectie zonder breekwerk, voor particulieren en bedrijven in de Kempen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16284c; --navy-2:#1d335f; --navy-soft:#233a66;
+    --green:#5aa95a; --green-dark:#4a9249; --green-soft:#eaf4ea;
+    --blue:#2f6fe0;
+    --bg:#f4f7f9; --card:#ffffff; --line:#e6ebf1;
+    --text:#1b2a46; --muted:#697587; --gold:#f3b34a;
+    --r:16px; --maxw:1180px; --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Inter",system-ui,sans-serif;color:var(--text);background:var(--card);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;line-height:1.12;margin:0;color:var(--navy);letter-spacing:-.02em}
+  a{text-decoration:none;color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--green)}
+  .eyebrow.center{justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.95rem;padding:13px 24px;border-radius:9px;border:1.5px solid transparent;cursor:pointer;transition:transform .18s var(--ease),background .18s,box-shadow .18s,color .18s}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 10px 22px -12px rgba(90,169,90,.8)}
+  .btn-green:hover{background:var(--green-dark);transform:translateY(-2px)}
+  .btn-white{background:#fff;color:var(--navy)}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(0,0,0,.5)}
+  .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-2);transform:translateY(-2px)}
+  .btn .arr{transition:transform .2s}
+  .btn:hover .arr{transform:translateX(3px)}
+  section{padding:84px 0}
+  .lead-head{max-width:620px;margin-bottom:44px}
+  .lead-head.center{margin:0 auto 46px;text-align:center}
+  .lead-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+  .lead-head p{color:var(--muted);font-size:1.05rem;margin:14px 0 0}
+
+  /* header */
+  header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans";font-weight:800;font-size:1.2rem;color:var(--navy)}
+  .brand .mark{width:34px;height:34px;border-radius:9px;background:var(--green);display:grid;place-items:center}
+  .brand .mark svg{width:20px;height:20px;color:#fff}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{color:var(--text);font-weight:500;font-size:.94rem;opacity:.85;transition:opacity .2s,color .2s}
+  .nav-links a:hover{opacity:1;color:var(--green)}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .nav-phone{font-weight:700;color:var(--navy);font-size:.95rem}
+  .hamb{display:none;background:none;border:0;cursor:pointer;color:var(--navy)}
+
+  /* hero */
+  .hero{position:relative;color:#fff;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,23,45,.92) 30%,rgba(13,23,45,.55) 62%,rgba(13,23,45,.25))}
+  .hero-inner{position:relative;z-index:2;padding:96px 0 150px}
+  .hero h1{color:#fff;font-size:clamp(2.4rem,5vw,4rem);max-width:16ch}
+  .hero .sub-eyebrow{color:#9fe0a0;font-weight:700;letter-spacing:.04em;margin:18px 0 0;font-size:1.05rem}
+  .hero p.lead{color:rgba(255,255,255,.85);max-width:46ch;font-size:1.1rem;margin:18px 0 30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-floats{position:absolute;right:24px;top:130px;z-index:3;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+  .float-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;color:#fff;font-size:.85rem;font-weight:600}
+  .float-card svg{width:18px;height:18px;color:#9fe0a0}
+
+  /* service cards row (overlap) */
+  .svc-row{position:relative;z-index:5;margin-top:-86px}
+  .svc-row .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc-card{background:#fff;border-radius:var(--r);padding:26px 26px;box-shadow:0 24px 50px -28px rgba(20,40,76,.32);border:1px solid var(--line);display:flex;gap:16px;align-items:flex-start;transition:transform .2s var(--ease)}
+  .svc-card:hover{transform:translateY(-5px)}
+  .svc-card .ic{width:48px;height:48px;border-radius:11px;background:var(--green-soft);color:var(--green-dark);display:grid;place-items:center;flex:none}
+  .svc-card .ic svg{width:24px;height:24px}
+  .svc-card h3{font-size:1.12rem;margin-bottom:4px}
+  .svc-card p{margin:0;color:var(--muted);font-size:.9rem}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1.05fr;gap:54px;align-items:center}
+  .about-media{position:relative}
+  .about-media img{width:100%;border-radius:var(--r);aspect-ratio:4/3.6;object-fit:cover}
+  .exp-badge{position:absolute;left:-18px;top:26px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px;text-align:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+  .exp-badge b{display:block;font-family:"Plus Jakarta Sans";font-size:2rem;line-height:1;color:#fff}
+  .exp-badge span{font-size:.74rem;color:rgba(255,255,255,.8)}
+  .stat-badge{position:absolute;right:-14px;bottom:24px;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(20,40,76,.4);display:flex;align-items:center;gap:10px}
+  .stat-badge .b{width:38px;height:38px;border-radius:9px;background:var(--green-soft);color:var(--green-dark);display:grid;place-items:center}
+  .stat-badge b{font-family:"Plus Jakarta Sans";color:var(--navy);font-size:1.1rem;display:block;line-height:1}
+  .stat-badge span{font-size:.72rem;color:var(--muted)}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 26px}
+  .checks div{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;font-weight:600;color:var(--navy)}
+  .checks svg{width:19px;height:19px;color:var(--green);flex:none;margin-top:1px}
+  .about-cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .callus{display:flex;align-items:center;gap:11px}
+  .callus .ic{width:42px;height:42px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);display:grid;place-items:center}
+  .callus small{display:block;color:var(--muted);font-size:.76rem}
+  .callus b{color:var(--navy);font-size:1rem}
+
+  /* feature cards */
+  .feats{background:var(--bg)}
+  .feats .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;text-align:center;transition:transform .2s var(--ease),box-shadow .2s}
+  .feat:hover{transform:translateY(-5px);box-shadow:0 24px 44px -28px rgba(20,40,76,.3)}
+  .feat .ic{width:64px;height:64px;border-radius:16px;background:var(--navy);color:#9fe0a0;display:grid;place-items:center;margin:0 auto 18px}
+  .feat .ic svg{width:30px;height:30px}
+  .feat h3{font-size:1.18rem;margin-bottom:8px}
+  .feat p{margin:0;color:var(--muted);font-size:.92rem}
+
+  /* services photo grid */
+  .serv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .serv-card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;transition:transform .2s var(--ease),box-shadow .2s}
+  .serv-card:hover{transform:translateY(-5px);box-shadow:0 24px 44px -28px rgba(20,40,76,.32)}
+  .serv-card .ph{aspect-ratio:4/3;overflow:hidden}
+  .serv-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+  .serv-card:hover .ph img{transform:scale(1.06)}
+  .serv-card .bd{padding:18px 20px}
+  .serv-card h3{font-size:1.05rem;margin-bottom:8px}
+  .serv-card .more{color:var(--green-dark);font-weight:700;font-size:.85rem;display:inline-flex;gap:6px;align-items:center}
+  .exp-band{margin-top:24px;background:var(--navy);border-radius:var(--r);padding:26px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .exp-band b{font-family:"Plus Jakarta Sans";color:#fff;font-size:1.5rem}
+  .exp-band b span{color:#9fe0a0}
+  .exp-band p{margin:0;color:rgba(255,255,255,.7);font-size:.95rem}
+
+  /* estimate / indicatie */
+  .est{background:var(--bg)}
+  .est-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:stretch}
+  .est-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px}
+  .est-panel label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin:16px 0 8px}
+  .opt-row{display:flex;gap:10px;flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line);border-radius:9px;padding:10px 16px;font-size:.88rem;font-weight:600;color:var(--navy);cursor:pointer;background:#fff;transition:.15s}
+  .opt.active,.opt:hover{border-color:var(--green);background:var(--green-soft);color:var(--green-dark)}
+  .est-side{background:var(--navy);border-radius:var(--r);padding:34px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+  .est-side .tag{color:#9fe0a0;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem}
+  .est-side .price{font-family:"Plus Jakarta Sans";font-size:2.4rem;font-weight:800;margin:6px 0}
+  .est-side p{color:rgba(255,255,255,.78);font-size:.92rem;margin:0 0 18px}
+  .est-side .ln{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:.9rem}
+  .est-side .ln span:last-child{color:#9fe0a0;font-weight:700}
+
+  /* process */
+  .proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .proc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;text-align:center;position:relative}
+  .proc .n{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-family:"Plus Jakarta Sans";display:grid;place-items:center;font-size:.9rem}
+  .proc .ic{width:62px;height:62px;border-radius:16px;background:var(--green-soft);color:var(--green-dark);display:grid;place-items:center;margin:14px auto 16px}
+  .proc .ic svg{width:30px;height:30px}
+  .proc h3{font-size:1.12rem;margin-bottom:8px}
+  .proc p{margin:0;color:var(--muted);font-size:.9rem}
+
+  /* testimonials */
+  .tst{background:var(--navy);color:#fff}
+  .tst .lead-head h2{color:#fff}
+  .tst-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+  .rating{display:flex;align-items:center;gap:14px}
+  .rating .score{font-family:"Plus Jakarta Sans";font-size:2.6rem;font-weight:800;color:#fff}
+  .stars{color:var(--gold);letter-spacing:2px}
+  .rating small{color:rgba(255,255,255,.7);font-size:.82rem;display:block}
+  .tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .tcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:26px}
+  .tcard .stars{margin-bottom:12px}
+  .tcard p{color:#fff;font-size:.96rem;margin:0 0 18px}
+  .tcard .who{display:flex;align-items:center;gap:12px}
+  .tcard .av{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-family:"Plus Jakarta Sans"}
+  .tcard .who b{display:block;font-size:.92rem;color:#fff}
+  .tcard .who span{font-size:.78rem;color:rgba(255,255,255,.65)}
+
+  /* team / about person */
+  .team-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:46px;align-items:center}
+  .team-photo{position:relative}
+  .team-photo img{width:100%;border-radius:var(--r);aspect-ratio:4/4.2;object-fit:cover}
+  .team-photo .tag{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:12px;padding:12px 18px;box-shadow:0 16px 34px -18px rgba(20,40,76,.5)}
+  .team-photo .tag b{display:block;color:var(--navy);font-family:"Plus Jakarta Sans"}
+  .team-photo .tag span{font-size:.8rem;color:var(--muted)}
+
+  /* pricing/diensten */
+  .price-wrap{background:var(--bg)}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column}
+  .pcard.feat-mid{background:var(--navy);color:#fff;transform:scale(1.03)}
+  .pcard h3{font-size:1.2rem;margin-bottom:4px}
+  .pcard.feat-mid h3{color:#fff}
+  .pcard .from{font-family:"Plus Jakarta Sans";font-weight:800;font-size:1.7rem;color:var(--green-dark);margin:6px 0 16px}
+  .pcard.feat-mid .from{color:#9fe0a0}
+  .pcard ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+  .pcard li{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;color:var(--muted)}
+  .pcard.feat-mid li{color:rgba(255,255,255,.82)}
+  .pcard li svg{width:17px;height:17px;color:var(--green);flex:none;margin-top:2px}
+  .pcard.feat-mid li svg{color:#9fe0a0}
+  .pcard .btn{margin-top:auto;justify-content:center}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .proj{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3.4}
+  .proj img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+  .proj:hover img{transform:scale(1.06)}
+  .proj .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 18px;color:#fff;background:linear-gradient(transparent,rgba(13,23,45,.85))}
+  .proj .cap b{display:block;font-family:"Plus Jakarta Sans";font-size:1.05rem}
+  .proj .cap span{font-size:.82rem;color:rgba(255,255,255,.8)}
+
+  /* final cta */
+  .final{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .final-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+  .final h2{color:#fff;font-size:clamp(1.8rem,3.5vw,2.6rem)}
+  .final p{color:rgba(255,255,255,.78);margin:14px 0 26px;max-width:46ch}
+  .final-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .final-phone{display:flex;align-items:center;gap:11px;color:#fff;font-weight:700}
+  .final-phone .ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+  .final-media img{width:100%;border-radius:var(--r);aspect-ratio:4/3.2;object-fit:cover}
+
+  /* footer */
+  footer{background:#0f1c38;color:rgba(255,255,255,.66);padding:64px 0 26px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-grid h4{color:#fff;font-family:"Plus Jakarta Sans";font-size:.95rem;margin-bottom:16px}
+  .foot-grid ul{list-style:none;padding:0;margin:0}
+  .foot-grid li{margin-bottom:9px;font-size:.9rem}
+  .foot-grid a:hover{color:#9fe0a0}
+  .foot-brand p{font-size:.9rem;max-width:34ch;margin:12px 0 16px}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:22px;font-size:.82rem;color:rgba(255,255,255,.5)}
+
+  @media(max-width:980px){
+    .about,.est-grid,.team-grid,.final-grid{grid-template-columns:1fr;gap:36px}
+    .svc-row .grid,.feats .grid,.proc-grid,.tst-grid,.price-grid,.proj-grid{grid-template-columns:1fr 1fr}
+    .serv-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .hero-floats{display:none}
+  }
+  @media(max-width:640px){
+    .nav-links,.nav-phone{display:none}
+    .hamb{display:block}
+    section{padding:58px 0}
+    .svc-row{margin-top:30px}
+    .svc-row .grid,.feats .grid,.serv-grid,.proc-grid,.tst-grid,.price-grid,.proj-grid,.checks,.foot-grid{grid-template-columns:1fr}
+    .pcard.feat-mid{transform:none}
+    .nav-menu-open{display:flex!important;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:#fff;padding:18px 24px;gap:16px;border-bottom:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>DSK</a>
+    <nav class="nav-links" id="navlinks">
+      <a href="#diensten">Diensten</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#prijzen">Prijzen</a>
+      <a href="#projecten">Projecten</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-phone">014 82 09 22</span>
+      <a class="btn btn-green" href="#contact">Gratis interventie</a>
+      <button class="hamb" id="hamb" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1605450099279-533bd3ce379a?w=2000&q=85&auto=format&fit=crop" alt="Dak en woning in de Kempen" fetchpriority="high"></div>
+  <div class="hero-floats">
+    <div class="float-card"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Vertrouwd in de Kempen</div>
+    <div class="float-card"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Zonder breekwerk</div>
+  </div>
+  <div class="wrap hero-inner">
+    <h1>Uw eerste verdediging tegen lekken &amp; vocht</h1>
+    <div class="sub-eyebrow">Lekdetectie · Vochtdetectie · Ontstopping</div>
+    <p class="lead">Een klein lek of vochtige plek wordt snel een grote schade. DSK lokaliseert het lek én de oorzaak — snel, precies en zonder breekwerk.</p>
+    <div class="hero-cta">
+      <a class="btn btn-green" href="#contact">Vraag interventie <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href="#projecten">Bekijk projecten</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE CARDS ROW -->
+<div class="wrap svc-row">
+  <div class="grid">
+    <a class="svc-card" href="#diensten"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><h3>Lekdetectie</h3><p>Snel en precies opgespoord, zonder breekwerk.</p></div></a>
+    <a class="svc-card" href="#diensten"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11 12 4l9 7M5 11v9h14v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Daklek opsporen</h3><p>De echte oorzaak van een lekkend dak gevonden.</p></div></a>
+    <a class="svc-card" href="#diensten"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 6-11 6-11Z" stroke="currentColor" stroke-width="2"/></svg></div><div><h3>Vochtdetectie</h3><p>Oorzaak van vocht en schimmel achterhaald.</p></div></a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap about">
+    <div class="about-media">
+      <img src="https://detectieservice.github.io/wp-content/uploads/2022/05/dsk-gevellek-en-koudebrug-5.jpg" alt="DSK aan het werk">
+      <div class="exp-badge"><b>10+</b><span>jaar ervaring</span></div>
+      <div class="stat-badge"><div class="b"><svg viewBox="0 0 24 24" fill="none" width="18"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><div><b>Snel</b><span>ter plaatse</span></div></div>
+    </div>
+    <div>
+      <div class="eyebrow">Over DSK</div>
+      <h2>Vertrouwde lek- en vochtexperts in de Kempen</h2>
+      <p style="color:var(--muted);margin-top:14px">Geert Machielsen, de zelfwerkende patroon van DSK, spoort al meer dan 10 jaar lekken en verstoppingen op. Steeds met de modernste technieken en de nieuwste lekdetectietoestellen — snel én accuraat, zonder je woning open te breken.</p>
+      <div class="checks">
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Particulieren &amp; bedrijven</div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Modernste detectietoestellen</div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Zonder onnodig breekwerk</div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Rapport voor je verzekering</div>
+      </div>
+      <div class="about-cta">
+        <a class="btn btn-navy" href="#diensten">Meer over ons</a>
+        <div class="callus"><div class="ic"><svg viewBox="0 0 24 24" fill="none" width="20"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><div><small>Bel ons 7/7</small><b>014 82 09 22</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feats">
+  <div class="wrap">
+    <div class="feats-inner grid">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Betrouwbaar</h3><p>Eén vast aanspreekpunt dat het werk zelf uitvoert, van begin tot eind.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Snel ter plaatse</h3><p>Geen lange wachtlijst — we komen snel langs om je probleem op te sporen.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/></svg></div><h3>Rapport &amp; verzekering</h3><p>Wij brengen alle papieren en het lekdetectieverslag voor je in orde.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PHOTO GRID -->
+<section id="diensten">
+  <div class="wrap">
+    <div class="lead-head"><div class="eyebrow">Onze diensten</div><h2>Wij leveren betrouwbare detectieservices</h2></div>
+    <div class="serv-grid">
+      <div class="serv-card"><div class="ph"><img src="https://detectieservice.github.io/wp-content/uploads/2022/05/dks-home-3.jpg" alt="Lekdetectie"></div><div class="bd"><h3>Lekdetectie</h3><a class="more" href="#contact">Meer info →</a></div></div>
+      <div class="serv-card"><div class="ph"><img src="https://detectieservice.github.io/wp-content/uploads/2022/05/dks-home-5.jpg" alt="Daklek"></div><div class="bd"><h3>Daklek opsporen</h3><a class="more" href="#contact">Meer info →</a></div></div>
+      <div class="serv-card"><div class="ph"><img src="https://detectieservice.github.io/wp-content/uploads/2022/05/dks-home-6.jpg" alt="Vochtproblemen"></div><div class="bd"><h3>Vochtproblemen</h3><a class="more" href="#contact">Meer info →</a></div></div>
+      <div class="serv-card"><div class="ph"><img src="https://detectieservice.github.io/wp-content/uploads/2022/05/dks-home-7.jpg" alt="Kelderlek"></div><div class="bd"><h3>Kelderlekkage</h3><a class="more" href="#contact">Meer info →</a></div></div>
+    </div>
+    <div class="exp-band">
+      <b>10+ <span>jaar ervaring</span> in lekdetectie</b>
+      <p>Particulieren én bedrijven in de Kempen en daarbuiten.</p>
+      <a class="btn btn-green" href="#contact">Gratis interventie</a>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="est">
+  <div class="wrap">
+    <div class="lead-head"><div class="eyebrow">Prijsindicatie</div><h2>Krijg snel een eerlijke prijsindicatie</h2><p>Vertel ons om welk probleem het gaat. Bij DSK communiceren we open en eerlijk over de prijs — geen verrassingen achteraf.</p></div>
+    <div class="est-grid">
+      <div class="est-panel">
+        <label>Om welk probleem gaat het?</label>
+        <div class="opt-row">
+          <span class="opt active">Waterlek</span><span class="opt">Daklek</span><span class="opt">Vochtprobleem</span><span class="opt">Kelderlek</span><span class="opt">Gaslek</span><span class="opt">Verstopping</span>
+        </div>
+        <label>Type pand</label>
+        <div class="opt-row"><span class="opt active">Woning</span><span class="opt">Appartement</span><span class="opt">Bedrijfspand</span></div>
+        <label>Hoe dringend?</label>
+        <div class="opt-row"><span class="opt active">Zo snel mogelijk</span><span class="opt">Deze week</span><span class="opt">Gewoon advies</span></div>
+      </div>
+      <div class="est-side">
+        <span class="tag">Jouw indicatie</span>
+        <div class="price">Op maat</div>
+        <p>Elke situatie is anders. Bel ons met je gegevens en we geven meteen een eerlijke prijsindicatie aan de telefoon.</p>
+        <div class="ln"><span>Plaatsbezoek &amp; detectie</span><span>inbegrepen</span></div>
+        <div class="ln"><span>Zonder breekwerk</span><span>inbegrepen</span></div>
+        <div class="ln"><span>Rapport voor verzekering</span><span>inbegrepen</span></div>
+        <a class="btn btn-green" style="margin-top:20px;justify-content:center" href="#contact">Vraag je indicatie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="werkwijze">
+  <div class="wrap">
+    <div class="lead-head center"><div class="eyebrow center">Werkwijze</div><h2>Onze werkwijze</h2><p>Snel, precies en met respect voor je woning — van melding tot oplossing.</p></div>
+    <div class="proc-grid">
+      <div class="proc"><span class="n">1</span><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg></div><h3>Snel ter plaatse</h3><p>We maken snel een afspraak en komen bij je langs.</p></div>
+      <div class="proc"><span class="n">2</span><div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div><h3>Opsporen zonder breekwerk</h3><p>Met moderne detectieapparatuur lokaliseren we het lek én de oorzaak.</p></div>
+      <div class="proc"><span class="n">3</span><div class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Duidelijk rapport &amp; advies</h3><p>Je weet precies waar het zit, met een verslag voor je verzekering.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="tst">
+  <div class="wrap">
+    <div class="tst-top">
+      <div class="lead-head" style="margin:0"><div class="eyebrow">Klantenreviews</div><h2>Wat klanten over DSK zeggen</h2></div>
+      <div class="rating"><div class="score">4.9</div><div><div class="stars">★★★★★</div><small>op basis van klantbeoordelingen</small></div></div>
+    </div>
+    <div class="tst-grid">
+      <div class="tcard"><div class="stars">★★★★★</div><p>"Snel ter plaatse en het lek meteen gevonden, zonder breekwerk. Heel correct geholpen."</p><div class="who"><div class="av">V</div><div><b>Voorbeeldklant</b><span>Turnhout</span></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p>"Duidelijke uitleg, een net rapport voor de verzekering en een eerlijke prijs. Aanrader."</p><div class="who"><div class="av">V</div><div><b>Voorbeeldklant</b><span>Geel</span></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p>"Vochtprobleem dat jaren aansleepte, eindelijk de oorzaak gevonden. Bedankt!"</p><div class="who"><div class="av">V</div><div><b>Voorbeeldklant</b><span>Mol</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM / PERSON -->
+<section>
+  <div class="wrap team-grid">
+    <div class="team-photo">
+      <img src="https://detectieservice.github.io/wp-content/uploads/2022/05/dsk-gevellek-en-koudebrug-6.jpg" alt="Geert Machielsen, DSK">
+      <div class="tag"><b>Geert Machielsen</b><span>Zaakvoerder DSK</span></div>
+    </div>
+    <div>
+      <div class="eyebrow">Het gezicht achter DSK</div>
+      <h2>Vakmanschap en een persoonlijke aanpak</h2>
+      <p style="color:var(--muted);margin-top:14px">Bij DSK krijg je geen wisselend team, maar één ervaren vakman die je van begin tot eind opvolgt. Geert gebruikt steeds de nieuwste lekdetectietoestellen en volgt regelmatig bijscholing, zodat hij snel en accuraat achterhaalt waar het lek of de verstopping zit.</p>
+      <div class="checks" style="grid-template-columns:1fr">
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Sinds 2012 actief, meer dan 10 jaar ervaring</div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Betaalbare, concurrentiële prijzen</div>
+      </div>
+      <a class="btn btn-navy" href="#contact" style="margin-top:8px">Neem contact op</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING / DIENSTEN -->
+<section class="price-wrap" id="prijzen">
+  <div class="wrap">
+    <div class="lead-head center"><div class="eyebrow center">Transparant</div><h2>Eerlijke prijzen voor elk probleem</h2><p>Elke situatie is anders, daarom werken we steeds op maat met een duidelijke prijsindicatie vooraf.</p></div>
+    <div class="price-grid">
+      <div class="pcard"><h3>Lekdetectie</h3><div class="from">Op maat</div><ul><li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Water-, dak-, kelder- en gevellek</li><li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Zonder breekwerk opgespoord</li><li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Verslag voor je verzekering</li></ul><a class="btn btn-navy" href="#contact">Vraag prijs</a></div>
+      <div class="pcard feat-mid"><h3>Vocht &amp; detectie</h3><div class="from">Op maat</div><ul><li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Opstijgend vocht &amp; schimmel</li><li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Infrarood &amp; vochtmeting</li><li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Oorzaak vóór behandeling</li></ul><a class="btn btn-green" href="#contact">Vraag prijs</a></div>
+      <div class="pcard"><h3>Ontstopping &amp; camera</h3><div class="from">Op maat</div><ul><li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Kleine ontstoppingen</li><li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Camera-inspectie riolering</li><li><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>Bouwdroger te huur</li></ul><a class="btn btn-navy" href="#contact">Vraag prijs</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projecten">
+  <div class="wrap">
+    <div class="lead-head"><div class="eyebrow">Onze projecten</div><h2>Recente opdrachten van DSK</h2></div>
+    <div class="proj-grid">
+      <div class="proj"><img src="https://detectieservice.github.io/wp-content/uploads/2022/06/IMG20230801110007-576x1024.jpg" alt="Camera-inspectie Turnhout"><div class="cap"><b>Camera-inspectie</b><span>Turnhout</span></div></div>
+      <div class="proj"><img src="https://detectieservice.github.io/wp-content/uploads/2022/06/IMG20230801094233-1024x576.jpg" alt="Riolering in beeld"><div class="cap"><b>Riolering in beeld</b><span>Turnhout</span></div></div>
+      <div class="proj"><img src="https://detectieservice.github.io/wp-content/uploads/2022/05/dsk-gevellek-en-koudebrug-7.jpg" alt="Gevellek opgespoord"><div class="cap"><b>Gevellek opgespoord</b><span>Kempen</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="contact">
+  <div class="wrap final-grid">
+    <div>
+      <div class="eyebrow">Aan de slag</div>
+      <h2>Vraag een gratis plaatsbezoek aan</h2>
+      <p>Een vochtplek, stank in huis of een hoge waterfactuur? Bel ons of vraag een interventie aan — we bekijken meteen wat mogelijk is.</p>
+      <div class="final-cta">
+        <a class="btn btn-green" href="mailto:info@dskempen.be">Mail ons</a>
+        <div class="final-phone"><div class="ic"><svg viewBox="0 0 24 24" fill="none" width="20"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><div><div style="font-size:.78rem;color:rgba(255,255,255,.7);font-weight:500">Bel ons 7/7</div>014 82 09 22</div></div>
+      </div>
+    </div>
+    <div class="final-media"><img src="https://detectieservice.github.io/wp-content/uploads/2022/05/dsk-gevellek-en-koudebrug-4.jpg" alt="DSK aan het werk"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="brand" style="color:#fff"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>DSK</a>
+        <p>Detectie Service Kempen — snelle en precieze lekdetectie en hulp bij vochtproblemen, voor particulieren en bedrijven.</p>
+      </div>
+      <div><h4>Diensten</h4><ul><li><a href="#diensten">Lekdetectie</a></li><li><a href="#diensten">Daklek</a></li><li><a href="#diensten">Vochtproblemen</a></li><li><a href="#diensten">Kelderlekkage</a></li><li><a href="#diensten">Ontstopping</a></li></ul></div>
+      <div><h4>Bedrijf</h4><ul><li><a href="#werkwijze">Werkwijze</a></li><li><a href="#projecten">Projecten</a></li><li><a href="#prijzen">Prijzen</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>Kuiperkensstraat 18, 2370 Arendonk</li><li><a href="tel:003214820922">014 82 09 22</a></li><li><a href="mailto:info@dskempen.be">info@dskempen.be</a></li><li>BTW BE 0842 411 841</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Detectie Service Kempen bv</span><span>Lekdetectie &amp; vochtproblemen · Kempen</span></div>
+  </div>
+</footer>
+
+<script>
+  const hamb=document.getElementById('hamb'),nl=document.getElementById('navlinks');
+  if(hamb)hamb.onclick=()=>nl.classList.toggle('nav-menu-open');
+  nl.querySelectorAll('a').forEach(a=>a.onclick=()=>nl.classList.remove('nav-menu-open'));
+  document.querySelectorAll('.opt-row').forEach(row=>{
+    row.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+      row.querySelectorAll('.opt').forEach(x=>x.classList.remove('active'));o.classList.add('active');
+    }));
+  });
+</script>
+</body>
+</html>
